@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Mundarija — Taqvim-mavzu reja (120 soat)</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background: #0b2240; color: white; padding: 30px 20px; }
+        .container { max-width: 1100px; margin: auto; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px; background: #061529; padding: 20px 25px; border-radius: 12px; border: 1px solid #1e4d8c; }
+        h1 { color: #ffff00; font-size: 22px; }
+        .nav-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn-nav { text-decoration: none; font-weight: bold; padding: 10px 20px; border-radius: 25px; font-size: 14px; }
+        .btn-home { background: linear-gradient(180deg, #b3ff00, #66cc00); color: #000080; }
+        .btn-sem { background: linear-gradient(180deg, #ffcc00, #ff9900); color: #000080; }
+        .semestr-title { background: linear-gradient(90deg, #ff9900, #ffcc00); color: #000080; padding: 14px 25px; border-radius: 10px; font-size: 20px; font-weight: bold; margin: 30px 0 15px 0; }
+        .mavzu-list { display: grid; gap: 10px; }
+        .mavzu-item { display: flex; justify-content: space-between; align-items: center; background: linear-gradient(90deg, #003b75, #005bb5); padding: 14px 20px; border-radius: 8px; border-left: 5px solid #33ccff; text-decoration: none; color: white; font-size: 16px; transition: 0.2s; gap: 15px; }
+        .mavzu-item:hover { background: linear-gradient(90deg, #0055aa, #1a8cff); transform: translateX(6px); }
+        .badges { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+        .tag-turi { padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+        .nazariy { background: #99e6ff; color: #002b4d; }
+        .amaliy { background: #b3ff66; color: #1a3300; }
+        .tag-mezon { background: rgba(255,255,255,0.18); color: #fff; padding: 4px 10px; border-radius: 12px; font-size: 12px; }
+        .soat { background: #ffff00; color: #000080; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-bar">
+            <h1>TAQVIM-MAVZU REJA (120 AKADEMIK SOAT)</h1>
+            <div class="nav-btns">
+                <a href="#semestr1" class="btn-nav btn-sem">I Semestr (60 s.)</a>
+                <a href="#semestr2" class="btn-nav btn-sem">II Semestr (60 s.)</a>
+                <a href="index.html" class="btn-nav btn-home">&larr; Bosh sahifa</a>
+            </div>
+        </div>
+        <div id="semestr1" class="semestr-title">I SEMESTR — 60 AKADEMIK SOAT (1–30 MASHG‘ULOTLAR)</div>
+        <div class="mavzu-list" id="list-sem1"></div>
+        <div id="semestr2" class="semestr-title">II SEMESTR — 60 AKADEMIK SOAT (31–60 MASHG‘ULOTLAR)</div>
+        <div class="mavzu-list" id="list-sem2"></div>
+    </div>
+    <script>
+        const reja = [
+            { id: 1, nomi: "Modulga kirish. AT tizimlari", turi: "Nazariy", mezon: "A.P1" },
+            { id: 2, nomi: "Tashkilotlarning maqsadi va vazifalari", turi: "Nazariy", mezon: "A.P1" },
+            { id: 3, nomi: "Tashkilot infratuzilmasiga qo‘yiladigan talablar", turi: "Nazariy", mezon: "A.P1" },
+            { id: 4, nomi: "Tashkilotning asosiy funksiyalari", turi: "Nazariy", mezon: "A.P1" },
+            { id: 5, nomi: "AT infratuzilmasini rejalashtirish", turi: "Amaliy", mezon: "A.P1" },
+            { id: 6, nomi: "Raqamli qurilmalar", turi: "Nazariy", mezon: "A.P2" },
+            { id: 7, nomi: "Serverlar va server texnologiyalari", turi: "Nazariy", mezon: "A.P2" },
+            { id: 8, nomi: "Mobil va taqiladigan qurilmalar", turi: "Amaliy", mezon: "A.P2" },
+            { id: 9, nomi: "Ma’lumot yig‘uvchi qurilmalar", turi: "Amaliy", mezon: "A.P2" },
+            { id: 10, nomi: "Aloqa va multimedia qurilmalari", turi: "Amaliy", mezon: "A.P2" },
+            { id: 11, nomi: "Periferik qurilmalar", turi: "Amaliy", mezon: "A.P2" },
+            { id: 12, nomi: "Saqlash qurilmalari", turi: "Nazariy", mezon: "A.P2" },
+            { id: 13, nomi: "Saqlash texnologiyalarini taqqoslash", turi: "Amaliy", mezon: "A.P2" },
+            { id: 14, nomi: "Maxsus va assistiv qurilmalar", turi: "Nazariy", mezon: "A.P2" },
+            { id: 15, nomi: "Ma’lumotlarni qo‘lda va avtomatik qayta ishlash", turi: "Amaliy", mezon: "A.P2" },
+            { id: 16, nomi: "Kompyuter apparat ta’minoti", turi: "Nazariy", mezon: "A.P2" },
+            { id: 17, nomi: "Dasturiy ta’minot tushunchasi", turi: "Nazariy", mezon: "A.P1" },
+            { id: 18, nomi: "Operatsion tizimlar", turi: "Nazariy", mezon: "A.P1" },
+            { id: 19, nomi: "Operatsion tizim boshqaruvi", turi: "Amaliy", mezon: "A.P1" },
+            { id: 20, nomi: "Foydalanuvchi interfeyslari", turi: "Amaliy", mezon: "A.P1" },
+            { id: 21, nomi: "Fayl formatlari", turi: "Amaliy", mezon: "A.P1" },
+            { id: 22, nomi: "Yordamchi dasturlar", turi: "Amaliy", mezon: "A.P1" },
+            { id: 23, nomi: "Amaliy dasturlar", turi: "Nazariy", mezon: "A.P1" },
+            { id: 24, nomi: "Ochiq va yopiq dasturiy ta’minot", turi: "Nazariy", mezon: "A.P1" },
+            { id: 25, nomi: "Dasturiy ta’minotni tanlash", turi: "Amaliy", mezon: "A.P1, A.M1" },
+            { id: 26, nomi: "Tarmoqlarga kirish", turi: "Nazariy", mezon: "A.P3" },
+            { id: 27, nomi: "Simli ulanishlar", turi: "Amaliy", mezon: "A.P3" },
+            { id: 28, nomi: "Simsiz ulanishlar", turi: "Amaliy", mezon: "A.P3" },
+            { id: 29, nomi: "Tarmoq turlari: PAN, LAN, WAN, VPN va Internet", turi: "Nazariy", mezon: "A.P3" },
+            { id: 30, nomi: "1-semestr yakuniy amaliy mashg‘uloti", turi: "Amaliy", mezon: "A.P1–A.P3, A.M1" },
+            { id: 31, nomi: "Tarmoq qurilmalari", turi: "Nazariy", mezon: "A.P3" },
+            { id: 32, nomi: "Tarmoqni loyihalash", turi: "Amaliy", mezon: "A.P3" },
+            { id: 33, nomi: "Tarmoq samaradorligi", turi: "Nazariy", mezon: "A.P3" },
+            { id: 34, nomi: "Ma’lumotlarni uzatish protokollari", turi: "Nazariy", mezon: "A.P3" },
+            { id: 35, nomi: "Ma’lumot uzatish muammolari", turi: "Amaliy", mezon: "A.P3" },
+            { id: 36, nomi: "Ma’lumotlarni siqish", turi: "Nazariy", mezon: "A.P3" },
+            { id: 37, nomi: "Codec va multimedia uzatish", turi: "Amaliy", mezon: "A.P3" },
+            { id: 38, nomi: "Tarmoq xavfsizligi", turi: "Nazariy", mezon: "A.M1" },
+            { id: 39, nomi: "Cloud computing", turi: "Nazariy", mezon: "A.P3" },
+            { id: 40, nomi: "Masofaviy ishlash tizimlari", turi: "Amaliy", mezon: "A.P3" },
+            { id: 41, nomi: "Rivojlanayotgan texnologiyalar", turi: "Nazariy", mezon: "A.M1" },
+            { id: 42, nomi: "AI, VR, AR va Machine Learning", turi: "Nazariy", mezon: "A.M1" },
+            { id: 43, nomi: "A o‘quv maqsadi bo‘yicha tahlil", turi: "Amaliy", mezon: "A.M1" },
+            { id: 44, nomi: "1-topshiriqni yakunlash", turi: "Amaliy", mezon: "A.P1–A.P3, A.M1" },
+            { id: 45, nomi: "B o‘quv maqsadiga kirish", turi: "Nazariy", mezon: "B.P4" },
+            { id: 46, nomi: "Tashkilotdagi ma’lumotlar", turi: "Nazariy", mezon: "B.P4" },
+            { id: 47, nomi: "Ichki va tashqi ma’lumotlar", turi: "Nazariy", mezon: "B.P5" },
+            { id: 48, nomi: "Big Data va 5V", turi: "Nazariy", mezon: "B.P4" },
+            { id: 49, nomi: "Ma’lumotlar manbalari", turi: "Amaliy", mezon: "B.P4" },
+            { id: 50, nomi: "Ma’lumot yig‘ish usullari", turi: "Amaliy", mezon: "B.P4" },
+            { id: 51, nomi: "Ma’lumotlarning ishonchliligi", turi: "Amaliy", mezon: "B.P4" },
+            { id: 52, nomi: "Ma’lumotlarni saralash va filtrlash", turi: "Amaliy", mezon: "B.P4" },
+            { id: 53, nomi: "Ma’lumotlarni modellashtirish", turi: "Amaliy", mezon: "B.P4" },
+            { id: 54, nomi: "Onlayn jamoalar", turi: "Nazariy", mezon: "B.P5" },
+            { id: 55, nomi: "Tashkilotlarda onlayn jamoalardan foydalanish", turi: "Amaliy", mezon: "B.P5" },
+            { id: 56, nomi: "Ma’lumotlarni tashkilot ichida tarqatish", turi: "Amaliy", mezon: "B.P5" },
+            { id: 57, nomi: "Ma’lumotlarni tashqi tarqatish", turi: "Amaliy", mezon: "B.P5" },
+            { id: 58, nomi: "Ma’lumotlardan foydalanishni tahlil qilish", turi: "Amaliy", mezon: "B.M2" },
+            { id: 59, nomi: "2-topshiriq: B o‘quv maqsadi", turi: "Amaliy", mezon: "B.P4, B.P5, B.M2" },
+            { id: 60, nomi: "Yakuniy baholash va modul xulosasi", turi: "Amaliy", mezon: "A, B, C" }
+        ];
+
+        const l1 = document.getElementById("list-sem1");
+        const l2 = document.getElementById("list-sem2");
+
+        for (let i = 0; i < reja.length; i++) {
+            let m = reja[i];
+            let cls = m.turi === "Nazariy" ? "nazariy" : "amaliy";
+            let el = document.createElement("a");
+            el.href = "mavzu.html?id=" + m.id;
+            el.className = "mavzu-item";
+            el.innerHTML = "<span><b>" + m.id + "-MAVZU:</b> " + m.nomi + "</span>" +
+                           "<div class='badges'><span class='tag-turi " + cls + "'>" + m.turi + "</span>" +
+                           "<span class='tag-mezon'>" + m.mezon + "</span><span class='soat'>2 soat</span></div>";
+            if (m.id <= 30) l1.appendChild(el);
+            else l2.appendChild(el);
+        }
+    </script>
+</body>
+</html>

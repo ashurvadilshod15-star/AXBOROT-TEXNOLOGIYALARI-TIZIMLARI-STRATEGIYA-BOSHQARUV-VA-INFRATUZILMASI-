@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Baholash testi (100 ballik tizim)</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background: #0b2240; padding: 30px 15px; color: #222; }
+        .box { max-width: 850px; margin: auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.4); }
+        .top { display: flex; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+        .btn-a { text-decoration: none; padding: 9px 18px; border-radius: 20px; font-weight: bold; font-size: 14px; }
+        .b1 { background: #005bb5; color: #fff; }
+        .b2 { background: #eef4fc; color: #005bb5; border: 1px solid #005bb5; }
+        h1 { color: #003366; font-size: 22px; margin-bottom: 8px; }
+        .sub { color: #555; font-size: 14px; margin-bottom: 15px; }
+        .inp { width: 100%; max-width: 400px; padding: 10px 14px; border: 1px solid #b8d0eb; border-radius: 6px; margin: 5px 0 20px; font-size: 15px; }
+        .q { background: #f4f8fd; padding: 16px; border-radius: 8px; margin-bottom: 14px; border-left: 4px solid #005bb5; }
+        .q p { font-weight: bold; margin-bottom: 10px; color: #00264d; font-size: 15px; }
+        label { display: block; margin: 6px 0; cursor: pointer; font-size: 14px; padding: 7px 10px; border-radius: 6px; background: #fff; border: 1px solid #e1e8f0; }
+        label:hover { background: #e6f0fa; }
+        .run { background: linear-gradient(180deg, #28a745, #1e7e34); color: #fff; border: none; padding: 14px 32px; font-size: 16px; font-weight: bold; border-radius: 25px; cursor: pointer; margin-top: 10px; }
+        #res { display: none; margin-top: 22px; padding: 22px; background: #eef7ff; border: 2px solid #005bb5; border-radius: 10px; text-align: center; }
+        .ball { display: inline-block; font-size: 26px; font-weight: bold; padding: 10px 26px; border-radius: 30px; color: #fff; margin: 10px 0; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <div class="top">
+        <a id="back" href="mavzu.html?id=1" class="btn-a b1">&larr; Mavzuga qaytish</a>
+        <a id="doc" href="#" download class="btn-a b2">Excel faylni yuklash (.xlsx)</a>
+    </div>
+    <h1 id="title">1-MAVZU BO‘YICHA BAHOLASH TESTI</h1>
+    <p class="sub">Barcha savollarga javob belgilab, <strong>«NATIJANI TEKSHIRISH»</strong> tugmasini bosing (Maksimal: <strong>100 ball</strong>).</p>
+    <input type="text" id="ism" class="inp" placeholder="O'quvchining F.I.Sh. ni kiriting...">
+    <div id="quiz">Test savollari yuklanmoqda...</div>
+    <button id="btn-check" class="run" onclick="check()" style="display:none;">NATIJANI TEKSHIRISH VA BALLNI KO‘RISH</button>
+    <div id="res">
+        <h2 id="r-name"></h2>
+        <p id="r-info" style="margin-top:6px; font-size:15px;"></p>
+        <div id="r-ball" class="ball"></div>
+        <p id="r-grade" style="font-weight:bold; font-size:18px;"></p>
+    </div>
+</div>
+
+<script>
+    const id = parseInt(new URLSearchParams(window.location.search).get("id")) || 1;
+    document.getElementById("back").href = "mavzu.html?id=" + id;
+    document.getElementById("doc").href = "fayllar/BAHOLASH SAVOLLARI/" + id + ".xlsx";
+    document.getElementById("title").innerText = id + "-MAVZU BO‘YICHA BAHOLASH TESTI";
+
+    let savollar = [];
+
+    // Tashqi kutubxonasiz .xlsx (ZIP) faylni o'quvchi ichki mexanizm
+    async function readXlsxNative(buffer) {
+        const view = new DataView(buffer);
+        const bytes = new Uint8Array(buffer);
+        const files = {};
+        let pos = 0;
+
+        while (pos < bytes.length - 30) {
+            if (view.getUint32(pos, true) === 0x04034b50) {
+                const method = view.getUint16(pos + 8, true);
+                const compSize = view.getUint32(pos + 18, true);
+                const nameLen = view.getUint16(pos + 26, true);
+                const extraLen = view.getUint16(pos + 28, true);
+                const name = new TextDecoder().decode(bytes.slice(pos + 30, pos + 30 + nameLen));
+                const dataStart = pos + 30 + nameLen + extraLen;
+                const rawData = bytes.slice(dataStart, dataStart + compSize);
+
+                if (name.endsWith(".xml")) {
+                    if (method === 0) {
+                        files[name] = new TextDecoder().decode(rawData);
+                    } else if (method === 8) {
+                        const ds = new DecompressionStream("deflate-raw");
+                        const writer = ds.writable.getWriter();
+                        writer.write(rawData);
+                        writer.close();
+                        const out = await new Response(ds.readable).text();
+                        files[name] = out;
+                    }
+                }
+                pos = dataStart + compSize;
+            } else {
+                pos++;
+            }
+        }
+
+        const parser = new DOMParser();
+        const sharedStrings = [];
+        if (files["xl/sharedStrings.xml"]) {
+            const ssDoc = parser.parseFromString(files["xl/sharedStrings.xml"], "text/xml");
+            ssDoc.querySelectorAll("si").forEach(si => {
+                let txt = "";
+                si.querySelectorAll("t").forEach(t => txt += t.textContent);
+                sharedStrings.push(txt);
+            });
+        }
+
+        const sheetKey = Object.keys(files).find(k => k.startsWith("xl/worksheets/sheet1"));
+        if (!sheetKey) return [];
+
+        const sheetDoc = parser.parseFromString(files[sheetKey], "text/xml");
+        const rows = [];
+        sheetDoc.querySelectorAll("row").forEach(row => {
+            const rowArr = [];
+            row.querySelectorAll("c").forEach(c => {
+                const ref = c.getAttribute("r") || "";
+                const colLetters = ref.replace(/[0-9]/g, "");
+                let colIdx = 0;
+                for (let i = 0; i < colLetters.length; i++) {
+                    colIdx = colIdx * 26 + (colLetters.charCodeAt(i) - 64);
+                }
+                colIdx--;
+
+                const type = c.getAttribute("t");
+                const vNode = c.querySelector("v");
+                const isNode = c.querySelector("is t");
+                let val = "";
+                if (type === "s" && vNode) val = sharedStrings[parseInt(vNode.textContent)] || "";
+                else if (type === "inlineStr" && isNode) val = isNode.textContent;
+                else if (vNode) val = vNode.textContent;
+
+                if (colIdx >= 0) rowArr[colIdx] = val;
+            });
+            rows.push(rowArr);
+        });
+        return rows;
+    }
+
+    fetch("fayllar/BAHOLASH SAVOLLARI/" + id + ".xlsx")
+        .then(r => {
+            if (!r.ok) throw new Error("Fayl topilmadi");
+            return r.arrayBuffer();
+        })
+        .then(buf => readXlsxNative(buf))
+        .then(rows => {
+            for (let i = 1; i < rows.length; i++) {
+                const ustun = rows[i];
+                if (!ustun || String(ustun[0]).trim() !== "MC" || !ustun[1]) continue;
+
+                const savolMatni = String(ustun[1]).trim();
+                const variantlar = [];
+                let togriIndex = 0;
+
+                for (let c = 2; c < ustun.length; c++) {
+                    const val = ustun[c] ? String(ustun[c]).trim() : "";
+                    if (!val || val === "BARAKALLA" || val === "AFSUS" || val === "1") continue;
+                    if (variantlar.length < 4) {
+                        if (val.startsWith("*")) {
+                            togriIndex = variantlar.length;
+                            variantlar.push(val.substring(1).trim());
+                        } else {
+                            variantlar.push(val);
+                        }
+                    }
+                }
+                if (variantlar.length >= 2) {
+                    savollar.push({ s: savolMatni, v: variantlar, t: togriIndex });
+                }
+            }
+            chizish();
+        })
+        .catch(() => {
+            document.getElementById("quiz").innerHTML =
+                "<p style='color:#b30000; padding:15px; background:#fff0f0; border-radius:8px;'>" +
+                "<b>fayllar/BAHOLASH SAVOLLARI/" + id + ".xlsx</b> faylini o‘qishda xatolik yuz berdi.</p>";
+        });
+
+    function chizish() {
+        const qDiv = document.getElementById("quiz");
+        qDiv.innerHTML = "";
+        savollar.forEach((x, i) => {
+            qDiv.innerHTML += "<div class='q'><p>" + (i + 1) + ". " + x.s + "</p>" +
+                x.v.map((opt, j) => "<label><input type='radio' name='q" + i + "' value='" + j + "'> " + opt + "</label>").join("") + "</div>";
+        });
+        if (savollar.length > 0) document.getElementById("btn-check").style.display = "inline-block";
+    }
+
+    function check() {
+        let ok = 0;
+        savollar.forEach((x, i) => {
+            const sel = document.querySelector("input[name='q" + i + "']:checked");
+            if (sel && parseInt(sel.value) === x.t) ok++;
+        });
+        const ball = Math.round((ok / savollar.length) * 100);
+        const bEl = document.getElementById("r-ball");
+        bEl.innerText = ball + " BALL";
+        bEl.style.background = ball >= 86 ? "#28a745" : ball >= 71 ? "#007bff" : ball >= 56 ? "#ff9900" : "#dc3545";
+
+        document.getElementById("r-name").innerText = (document.getElementById("ism").value.trim() || "O'quvchi") + " natijasi:";
+        document.getElementById("r-info").innerText = savollar.length + " ta savoldan " + ok + " tasiga to‘g‘ri javob berdingiz.";
+        document.getElementById("r-grade").innerText = ball >= 86 ? "Baho: 5 (A'lo • Distinction)" : ball >= 71 ? "Baho: 4 (Yaxshi • Merit)" : ball >= 56 ? "Baho: 3 (Qoniqarli • Pass)" : "Baho: 2 (Qayta topshirish)";
+        document.getElementById("res").style.display = "block";
+    }
+</script>
+</body>
+</html>

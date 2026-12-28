@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Mavzu materiallari</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; min-height: 100vh; background: linear-gradient(rgba(0,15,45,0.6), rgba(0,15,45,0.78)), url('fon.jpg') center/cover #0b2240; display: flex; align-items: center; justify-content: center; padding: 30px; }
+        .box { width: 100%; max-width: 1150px; }
+        .meta { display: inline-block; background: #ffcc00; color: #000080; font-weight: bold; padding: 6px 18px; border-radius: 20px; margin-bottom: 12px; font-size: 15px; }
+        h1 { color: #ffff00; font-size: 36px; font-style: italic; text-shadow: 3px 3px 6px #000; margin-bottom: 35px; }
+        .row { display: grid; gap: 24px; margin-bottom: 24px; }
+        .r3 { grid-template-columns: repeat(3, 1fr); }
+        .r2 { grid-template-columns: repeat(2, 1fr); }
+        .rb { grid-template-columns: repeat(2, 340px); gap: 45px; margin-top: 35px; }
+        .btn { display: block; text-decoration: none; color: #ffff00; font-size: 21px; font-style: italic; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.8); text-align: center; padding: 18px 25px; background: linear-gradient(180deg, #005bb5, #3399ff 55%, #99e6ff); border-top: 2px solid #80d4ff; border-left: 2px solid #80d4ff; clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%); transition: 0.2s; }
+        .btn:hover { transform: scale(1.03); filter: brightness(1.15); }
+        .bg, .bo { display: block; text-decoration: none; color: #000080; font-size: 21px; font-style: italic; font-weight: bold; text-align: center; padding: 15px 30px; border-radius: 50px; box-shadow: 0 4px 12px rgba(0,0,0,0.6); }
+        .bg { background: linear-gradient(180deg, #b3ff00, #66cc00 60%, #4d9900); border: 2px solid #ffff66; }
+        .bo { background: linear-gradient(180deg, #ffcc00, #ff9900 60%, #e67300); border: 2px solid #ffee99; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <div id="meta" class="meta">I SEMESTR • 2 akademik soat</div>
+    <h1 id="title">1- MAVZU: Modulga kirish. AT tizimlari</h1>
+    <div class="row r3">
+        <a id="b1" href="fayllar/O'QITISH METODLARI/1.docx" class="btn">O'QITISH METODLARI</a>
+        <a id="b2" href="fayllar/MA'RUZA MATNI/1.docx" class="btn">MA'RUZA MATNI</a>
+        <a id="b3" href="fayllar/GLOSSARIY/glosariy 2026.docx" class="btn">GLOSSARIY</a>
+    </div>
+    <div class="row r2">
+        <a id="b4" href="fayllar/TAQDIMOT MATERIALARI/1.pptx" class="btn">TAQDIMOT MATERIALLARI</a>
+        <a id="b5" href="#" class="btn">MEDIA MATERIALLAR</a>
+    </div>
+    <div class="row r2">
+        <a id="b6" href="fayllar/KO'RGAZMALI MATERIALLAR/1.png" class="btn">KO'RGAZMALI MATERIALLAR</a>
+        <a id="b7" href="baholash.html?id=1" class="btn">BAHOLASH SAVOLLARI</a>
+    </div>
+    <div class="row rb">
+        <a href="index.html" class="bg">BOSH SAHIFA</a>
+        <a href="mundarija.html" class="bo">MUNDARIJA</a>
+    </div>
+</div>
+<script>
+    const mavzular = [
+        "Modulga kirish. AT tizimlari", "Tashkilotlarning maqsadi va vazifalari", "Tashkilot infratuzilmasiga qo‘yiladigan talablar",
+        "Tashkilotning asosiy funksiyalari", "AT infratuzilmasini rejalashtirish", "Raqamli qurilmalar",
+        "Serverlar va server texnologiyalari", "Mobil va taqiladigan qurilmalar", "Ma’lumot yig‘uvchi qurilmalar",
+        "Aloqa va multimedia qurilmalari", "Periferik qurilmalar", "Saqlash qurilmalari",
+        "Saqlash texnologiyalarini taqqoslash", "Maxsus va assistiv qurilmalar", "Ma’lumotlarni qo‘lda va avtomatik qayta ishlash",
+        "Kompyuter apparat ta’minoti", "Dasturiy ta’minot tushunchasi", "Operatsion tizimlar",
+        "Operatsion tizim boshqaruvi", "Foydalanuvchi interfeyslari", "Fayl formatlari",
+        "Yordamchi dasturlar", "Amaliy dasturlar", "Ochiq va yopiq dasturiy ta’minot",
+        "Dasturiy ta’minotni tanlash", "Tarmoqlarga kirish", "Simli ulanishlar",
+        "Simsiz ulanishlar", "Tarmoq turlari: PAN, LAN, WAN, VPN va Internet", "1-semestr yakuniy amaliy mashg‘uloti",
+        "Tarmoq qurilmalari", "Tarmoqni loyihalash", "Tarmoq samaradorligi",
+        "Ma’lumotlarni uzatish protokollari", "Ma’lumot uzatish muammolari", "Ma’lumotlarni siqish",
+        "Codec va multimedia uzatish", "Tarmoq xavfsizligi", "Cloud computing",
+        "Masofaviy ishlash tizimlari", "Rivojlanayotgan texnologiyalar", "AI, VR, AR va Machine Learning",
+        "A o‘quv maqsadi bo‘yicha tahlil", "1-topshiriqni yakunlash", "B o‘quv maqsadiga kirish",
+        "Tashkilotdagi ma’lumotlar", "Ichki va tashqi ma’lumotlar", "Big Data va 5V",
+        "Ma’lumotlar manbalari", "Ma’lumot yig‘ish usullari", "Ma’lumotlarning ishonchliligi",
+        "Ma’lumotlarni saralash va filtrlash", "Ma’lumotlarni modellashtirish", "Onlayn jamoalar",
+        "Tashkilotlarda onlayn jamoalardan foydalanish", "Ma’lumotlarni tashkilot ichida tarqatish", "Ma’lumotlarni tashqi tarqatish",
+        "Ma’lumotlardan foydalanishni tahlil qilish", "2-topshiriq: B o‘quv maqsadi", "Yakuniy baholash va modul xulosasi"
+    ];
+
+    const videolar = {
+        1: "Axborot va raqamli texnologiyalar.mp4",
+        2: "Axborotning o'rni va ahamiyati.mp4",
+        3: "ax borot texnologiya.mp4",
+        4: "Электрон хукумат.mp4",
+        5: "Kompyuter tizimlari.mp4",
+        6: "Kompyuterning ichki qurilmalari.mp4",
+        7: "Qattiq Disk haqida SSD nima qattiq disk nima xotira sotib olish.mp4",
+        8: "mobil ayti foydalanish.mp4",
+        9: "Kompyuter protsessori haqida ma'lumot.mp4",
+        10: "zamona viy axborot.mp4",
+        11: "Printerlar va ularning turlari haqida.mp4",
+        12: "Qattiq Disk haqida SSD nima qattiq disk nima xotira sotib olish.mp4",
+        13: "Qattiq Disk haqida SSD nima qattiq disk nima xotira sotib olish (1).mp4",
+        14: "Kompyuterning ichki qurilmalari.mp4",
+        15: "4-mavzu_ Axborotni kodlash.mp4",
+        16: "Kompyuter protsessori haqida ma'lumot.mp4",
+        17: "zamona viy axborot.mp4",
+        18: "Windows qilishni o'rganamiz.mp4",
+        19: "Windows qilishni o'rganamiz.mp4",
+        20: "videoplayback (6).mp4",
+        21: "Matnli funksiyalar_ 4-qism.mp4",
+        22: "aviast anti virus.mp4",
+        23: "Matnli funksiyalar_ 4-qism.mp4",
+        24: "Антивирус дастурларини ўрнатиш ва созлаш..mp4",
+        25: "ILK KOMPYUTER VIRUSLARI.mp4",
+        26: "Internet nima va u qanday ishlaydi_.mp4",
+        27: "Simlar, kabellar va WiFi _ Internet _ Informatika (1).mp4",
+        28: "wi fi.mp4",
+        29: "VPN nima_ Qanday VPN ishlatish kerak _.mp4",
+        30: "Tarmoq topologiyalari (1).mp4",
+        31: "Lokal tarmoq 1-dars.mp4",
+        32: "Tarmoq topologiyalari (1).mp4",
+        33: "Simsiz tarmoqlar xavfsizligi.mp4",
+        34: "Turdiyeva G Virtual xususiy tarmoq texnologiyasi.mp4",
+        35: "Simsiz tarmoqlar xavfsizligi (1).mp4",
+        36: "4-mavzu_ Axborotni kodlash.mp4",
+        37: "MORZE əlifbası.mp4",
+        38: "Axborot xavfsizligi asoslari.mp4",
+        39: "Elektron tijorat nima _.mp4",
+        40: "VPN nima_ VPN qanday ishlaydi_ _ Texnoplov.mp4",
+        41: "Raqamli Iqtisodiyot nima_.mp4",
+        42: "zamona viy axborot.mp4",
+        43: "Axborot xavfsizligi.mp4",
+        44: "Axborotlarni himoyalashning texnik va dasturiy vositalari.mp4",
+        45: "Axborotni himoyalash usullari.mp4",
+        46: "Axborotning o'rni va ahamiyati (1).mp4",
+        47: "kiber xavsiz.mp4",
+        48: "СУММЕСЛИ, СУММЕСЛИМН o'zbekchada (excel).mp4",
+        49: "videoplayback (23).mp4",
+        50: "СУММЕСЛИ, СУММЕСЛИМН o'zbekchada (excel).mp4",
+        51: "Autentifikatsiya va avtorizatsiya.mp4",
+        52: "Axborotni saqlash,saralash va qidirish texnologiyasi.mp4",
+        53: "videoplayback (24).mp4",
+        54: "Электрон хукумат (1).mp4",
+        55: "Ariza holatini tekshirish.mp4",
+        56: "Электрон рақамли имзони онлайн тарзда олиш..mp4",
+        57: "50 dars Elektron pochta xizmati tuzilmasi.mp4",
+        58: "Sertifikat olish, sertifikatni saytdan yuklab olish..mp4",
+        59: "9.1 Identifikatsiya, autentifikatsiya va avtorizatsiya.mp4",
+        60: "_Kiberxavfsizlik markazi_ Davlat Unitar Korxonasi haqida.mp4"
+    };
+
+    const id = parseInt(new URLSearchParams(window.location.search).get("id")) || 1;
+    document.getElementById("meta").innerText = (id <= 30 ? "I SEMESTR" : "II SEMESTR") + " • 2 akademik soat";
+    document.getElementById("title").innerText = id + "- MAVZU: " + (mavzular[id - 1] || mavzular[0]);
+    document.getElementById("b1").href = "fayllar/O'QITISH METODLARI/" + id + ".docx";
+    document.getElementById("b2").href = "fayllar/MA'RUZA MATNI/" + id + ".docx";
+    document.getElementById("b3").href = "fayllar/GLOSSARIY/glosariy 2026.docx";
+    document.getElementById("b4").href = "fayllar/TAQDIMOT MATERIALARI/" + id + ".pptx";
+    document.getElementById("b5").href = "fayllar/MEDIA MATERIALLAR/" + encodeURIComponent(videolar[id] || "Axborot va raqamli texnologiyalar.mp4");
+    document.getElementById("b6").href = "fayllar/KO'RGAZMALI MATERIALLAR/" + id + ".png";
+    document.getElementById("b7").href = "baholash.html?id=" + id;
+</script>
+</body>
+</html>
